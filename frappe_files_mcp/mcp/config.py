@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -24,6 +25,7 @@ DEFAULT_ALLOWED_UPLOAD_HOSTS: tuple[str, ...] = (
 	"*.oaiusercontent.com",
 	"chatgpt.com",
 	"cdn.openai.com",
+	"oaisdmntprdenmarkeast.blob.core.windows.net",
 )
 
 DEFAULT_ALLOWED_MIME_TYPES: tuple[str, ...] = (
@@ -63,7 +65,11 @@ def _split_lines(raw: str | list | tuple | None, default: tuple[str, ...]) -> tu
 	if isinstance(raw, (list, tuple)):
 		items = tuple(str(item).strip().lower() for item in raw if str(item).strip())
 		return items or default
-	items = tuple(line.strip().lower() for line in str(raw).splitlines() if line.strip())
+	items = tuple(
+		item.strip().lower()
+		for item in re.split(r"[\n,]+", str(raw))
+		if item.strip()
+	)
 	return items or default
 
 

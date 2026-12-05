@@ -224,6 +224,11 @@ class TestFrappeFilesMCP(unittest.TestCase):
 		self.assertTrue(incoming.is_public_ip("8.8.8.8"))
 
 		cfg = config.get_settings()
+		self.assertIn("oaisdmntprdenmarkeast.blob.core.windows.net", cfg.allowed_upload_hosts)
+		self.assertEqual(
+			config._split_lines("a.example.com, b.example.com\nc.example.com", ()),
+			("a.example.com", "b.example.com", "c.example.com"),
+		)
 		# Hostname-only diagnostic error (must not leak secret token in query string)
 		with self.assertRaises(contracts.TransferError) as ctx:
 			incoming.download_source_to_staging(
