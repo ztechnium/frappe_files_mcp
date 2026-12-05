@@ -22,11 +22,13 @@
  "fields": [
   {
    "default": "1",
+   "description": "Expose the unified Frappe Files MCP endpoint (Frappe core tools, generalized attachments, and XLSX/PDF report exports).",
    "fieldname": "enabled",
    "fieldtype": "Check",
    "label": "Enable Frappe Files MCP"
   },
   {
+   "description": "Paste this single URL into ChatGPT or any OAuth MCP client. Derived automatically from the current site host.",
    "fieldname": "mcp_endpoint_url",
    "fieldtype": "Data",
    "label": "MCP Endpoint URL",
@@ -61,8 +63,8 @@
    "label": "Security & Allowlists"
   },
   {
-   "default": "files.oaiusercontent.com\n*.oaiusercontent.com\nchatgpt.com\ncdn.openai.com",
-   "description": "One hostname or wildcard pattern (*.example.com) per line for openai/fileParams HTTPS downloads.",
+   "default": "files.oaiusercontent.com\n*.oaiusercontent.com\nchatgpt.com\ncdn.openai.com\noaisdmntprdenmarkeast.blob.core.windows.net",
+   "description": "Newline or comma-separated HTTPS hostnames (or *.domain.tld patterns) allowed for external file descriptors (e.g. ChatGPT file delivery hosts).",
    "fieldname": "allowed_upload_hosts",
    "fieldtype": "Small Text",
    "label": "Allowed Upload Source Hosts",
@@ -77,7 +79,7 @@
   },
   {
    "default": "0",
-   "description": "Requires clamdscan or clamscan to be installed on the server.",
+   "description": "Require clamscan or clamdscan before accepting or delivering files. Leave unchecked when ClamAV is not installed.",
    "fieldname": "require_malware_scan",
    "fieldtype": "Check",
    "label": "Require Malware Scan (ClamAV)",
@@ -102,10 +104,11 @@
    "label": "Max PDF Vision Pages"
   },
   {
-   "description": "Optional JSON object mapping DocType names to arrays of allowed Print Format names.",
+   "description": "Optional JSON map of DocType to approved Print Formats (e.g. {\"Sales Invoice\": [\"Standard\"]}). Leave blank to allow any format permitted by Frappe print permissions.",
    "fieldname": "allowed_print_formats_json",
-   "fieldtype": "Small Text",
+   "fieldtype": "Code",
    "label": "Allowed Print Formats (Optional JSON)",
+   "options": "JSON",
    "permlevel": 1
   }
  ],

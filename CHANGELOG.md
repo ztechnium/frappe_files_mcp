@@ -5,6 +5,13 @@ All notable changes to `frappe_files_mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-05
+
+### Added
+- `[tool.bench.frappe-dependencies]` (`frappe = ">=16.0.0,<17.0.0"`) in `pyproject.toml` for Frappe Cloud compatibility.
+- Prepopulated `oaisdmntprdenmarkeast.blob.core.windows.net` in `Allowed Upload Source Hosts` defaults and support for comma- or newline-separated host lists.
+- Updated `Frappe Files MCP Settings` field descriptions and JSON `Code` field for `Allowed Print Formats (Optional JSON)`.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added
