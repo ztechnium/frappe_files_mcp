@@ -103,5 +103,6 @@ If your Frappe site sits behind Cloudflare:
   *.oaiusercontent.com
   chatgpt.com
   cdn.openai.com
+  oaisdmntprdenmarkeast.blob.core.windows.net
   ```
-  If OpenAI routes uploads through regional Azure Blob hosts, add `*.blob.core.windows.net` (or the exact hostname reported in the hostname-only diagnostic error) to **Allowed Upload Source Hosts** in **Frappe Files MCP Settings**.
+  If OpenAI routes uploads through additional regional Azure Blob hosts, add `*.blob.core.windows.net` (or the exact hostname reported in the hostname-only diagnostic error) to **Allowed Upload Source Hosts** in **Frappe Files MCP Settings**.
