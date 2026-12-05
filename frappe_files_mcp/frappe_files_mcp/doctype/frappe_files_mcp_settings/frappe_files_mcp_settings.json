@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "mcp_endpoint_url",
+  "limits_section",
+  "max_file_size_mb",
+  "max_files_per_call",
+  "transfer_timeout_seconds",
+  "security_section",
+  "allowed_upload_hosts",
+  "allowed_mime_types",
+  "require_malware_scan",
+  "rendering_section",
+  "enable_pdf_vision",
+  "max_pdf_vision_pages",
+  "allowed_print_formats_json"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Frappe Files MCP"
+  },
+  {
+   "fieldname": "mcp_endpoint_url",
+   "fieldtype": "Data",
+   "label": "MCP Endpoint URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break",
+   "label": "Transfer Limits"
+  },
+  {
+   "default": "20",
+   "fieldname": "max_file_size_mb",
+   "fieldtype": "Int",
+   "label": "Max File Size (MB)"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_files_per_call",
+   "fieldtype": "Int",
+   "label": "Max Files Per Call"
+  },
+  {
+   "default": "120",
+   "fieldname": "transfer_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Transfer Timeout (Seconds)"
+  },
+  {
+   "fieldname": "security_section",
+   "fieldtype": "Section Break",
+   "label": "Security & Allowlists"
+  },
+  {
+   "default": "files.oaiusercontent.com\n*.oaiusercontent.com\nchatgpt.com\ncdn.openai.com",
+   "description": "One hostname or wildcard pattern (*.example.com) per line for openai/fileParams HTTPS downloads.",
+   "fieldname": "allowed_upload_hosts",
+   "fieldtype": "Small Text",
+   "label": "Allowed Upload Source Hosts",
+   "permlevel": 1
+  },
+  {
+   "default": "application/pdf\nimage/png\nimage/jpeg\nimage/webp\ntext/plain\ntext/csv\napplication/json\napplication/vnd.openxmlformats-officedocument.wordprocessingml.document\napplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "description": "One MIME type per line.",
+   "fieldname": "allowed_mime_types",
+   "fieldtype": "Small Text",
+   "label": "Allowed MIME Types"
+  },
+  {
+   "default": "0",
+   "description": "Requires clamdscan or clamscan to be installed on the server.",
+   "fieldname": "require_malware_scan",
+   "fieldtype": "Check",
+   "label": "Require Malware Scan (ClamAV)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "rendering_section",
+   "fieldtype": "Section Break",
+   "label": "Document Rendering & Exports"
+  },
+  {
+   "default": "1",
+   "description": "Render scanned PDF pages to PNG images via pdftoppm for MCP vision.",
+   "fieldname": "enable_pdf_vision",
+   "fieldtype": "Check",
+   "label": "Enable Scanned PDF Vision (pdftoppm)"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_pdf_vision_pages",
+   "fieldtype": "Int",
+   "label": "Max PDF Vision Pages"
+  },
+  {
+   "description": "Optional JSON object mapping DocType names to arrays of allowed Print Format names.",
+   "fieldname": "allowed_print_formats_json",
+   "fieldtype": "Small Text",
+   "label": "Allowed Print Formats (Optional JSON)",
+   "permlevel": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Files MCP",
+ "name": "Frappe Files MCP Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
