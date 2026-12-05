@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "file",
+  "attached_to_doctype",
+  "attached_to_name",
+  "original_filename",
+  "mime_type",
+  "size_bytes",
+  "sha256",
+  "source_kind",
+  "uploaded_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "file",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "File",
+   "options": "File",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attached_to_doctype",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Attached To DocType"
+  },
+  {
+   "fieldname": "attached_to_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Attached To Name"
+  },
+  {
+   "fieldname": "original_filename",
+   "fieldtype": "Data",
+   "label": "Original Filename",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mime_type",
+   "fieldtype": "Data",
+   "label": "MIME Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "size_bytes",
+   "fieldtype": "Int",
+   "label": "Size (Bytes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "SHA-256",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "source_kind",
+   "fieldtype": "Select",
+   "label": "Source Kind",
+   "options": "openai_file_param\nbase64\nerp_file_id",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uploaded_by",
+   "fieldtype": "Link",
+   "label": "Uploaded By",
+   "options": "User"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-05 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Files MCP",
+ "name": "MCP File Proof",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
